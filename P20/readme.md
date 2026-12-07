@@ -1,3 +1,5 @@
+#17 FAULT TOLERANCE (Pertemuan 20)
+
 1. docker compose up -d --build coordinator worker1 worker2
 
 <!-- Push Heartbeat --> cara jalankannya

@@ -1,0 +1,34 @@
+networks:
+  docker_network:
+    driver: bridge
+services:
+  #20 Consensus Algorithms
+  node1:
+    build: ./python
+    container_name: node1
+    hostname: node1
+    tty: true
+    volumes:
+      - ./python/p20:/app
+    networks:
+      - docker_network
+
+  node2:
+    build: ./python
+    container_name: node2
+    hostname: node2
+    tty: true
+    volumes:
+      - ./python/p20:/app
+    networks:
+      - docker_network
+
+  node3:
+    build: ./python
+    container_name: node3
+    hostname: node3
+    tty: true
+    volumes:
+      - ./python/p20:/app
+    networks:
+      - docker_network

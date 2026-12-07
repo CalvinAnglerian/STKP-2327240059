@@ -4,29 +4,26 @@ networks:
 volumes:
   mysql_data:
 services:
-  # Partitioning and Sharding
-  node3:
+  # Partitioning and Sharding MATERI PERTEMUAN 18 - YANG SEKARANG DI FOLDER INI
+  python3:
     build: ./python
-    container_name: node3
-    hostname: node3
+    container_name: python3
     volumes:
-      - ./python:/app
+      - ./python3:/app
     tty: true
     networks:
       - docker_network
-  node2:
+  python2:
     build: ./python
-    container_name: node2
-    hostname: node2
+    container_name: python2
     volumes:
-      - ./python:/app
+      - ./python2:/app
     tty: true
     networks:
       - docker_network
   python:
     build: ./python
     container_name: python
-    hostname: python
     volumes:
       - ./python:/app
     tty: true

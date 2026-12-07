@@ -4,26 +4,85 @@ networks:
 volumes:
   mysql_data:
 services:
-  # Partitioning and Sharding
-  python3:
+  #18 Event-Driven Architecture & Message Brokers
+  topic:
     build: ./python
-    container_name: python3
+    container_name: topic
+    hostname: topic
+    tty: true
     volumes:
-      - ./python3:/app
+      - ./python/p18:/app
+    networks:
+      - docker_network
+  publisher:
+    build: ./python
+    container_name: publisher
+    hostname: publisher
+    tty: true
+    volumes:
+      - ./python/p18:/app
+    networks:
+      - docker_network
+  subscriber:
+    build: ./python
+    container_name: subscriber
+    hostname: subscriber
+    tty: true
+    volumes:
+      - ./python/p18:/app
+    networks:
+      - docker_network
+  #17 Fault Tolerance
+  coordinator:
+    build: ./python
+    container_name: coordinator
+    hostname: coordinator
+    tty: true
+    volumes:
+      - ./python/p17:/app
+    networks:
+      - docker_network
+  worker1:
+    build: ./python
+    container_name: worker1
+    hostname: worker1
+    volumes:
+      - ./python/p17:/app
     tty: true
     networks:
       - docker_network
-  python2:
+  worker2:
     build: ./python
-    container_name: python2
+    container_name: worker2
+    hostname: worker2
     volumes:
-      - ./python2:/app
+      - ./python/p17:/app
+    tty: true
+    networks:
+      - docker_network
+  # Partitioning and Sharding
+  node3:
+    build: ./python
+    container_name: node3
+    hostname: node3
+    volumes:
+      - ./python:/app
+    tty: true
+    networks:
+      - docker_network
+  node2:
+    build: ./python
+    container_name: node2
+    hostname: node2
+    volumes:
+      - ./python:/app
     tty: true
     networks:
       - docker_network
   python:
     build: ./python
     container_name: python
+    hostname: python
     volumes:
       - ./python:/app
     tty: true

@@ -1,0 +1,34 @@
+networks:
+  docker_network:
+    driver: bridge
+services:
+  #19 Distributed Transaction
+  coordinator:
+    build: ./python
+    container_name: coordinator
+    hostname: coordinator
+    tty: true
+    volumes:
+      - ./python/p19:/app
+    networks:
+      - docker_network
+
+  participant1:
+    build: ./python
+    container_name: participant1
+    hostname: participant1
+    tty: true
+    volumes:
+      - ./python/p19:/app
+    networks:
+      - docker_network
+
+  participant2:
+    build: ./python
+    container_name: participant2
+    hostname: participant2
+    tty: true
+    volumes:
+      - ./python/p19:/app
+    networks:
+      - docker_network
