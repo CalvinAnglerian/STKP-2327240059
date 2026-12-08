@@ -1,8 +1,8 @@
 {
   "node_id": "node2",
   "branch": "Barat",
-  "term": 161,
-  "voted_for": null,
+  "term": 166,
+  "voted_for": "node2",
   "commit_index": 5,
   "last_applied": 5,
   "log": [
