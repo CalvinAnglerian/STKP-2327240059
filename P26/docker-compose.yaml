@@ -1,0 +1,44 @@
+networks:
+  docker_network:
+    driver: bridge
+services:
+  worker1:
+    image: python:3.12-slim
+    container_name: worker1
+    tty: true
+    volumes:
+      - ./python/p21:/app
+    networks:
+      - docker_network
+  worker2:
+    image: python:3.12-slim
+    container_name: worker2
+    tty: true
+    volumes:
+      - ./python/p21:/app
+    networks:
+      - docker_network
+  worker3:
+    image: python:3.12-slim
+    container_name: worker3
+    tty: true
+    volumes:
+      - ./python/p21:/app
+    networks:
+      - docker_network
+  proxy:
+    image: python:3.12-slim
+    container_name: proxy
+    tty: true
+    volumes:
+      - ./python/p21:/app
+    networks:
+      - docker_network
+  client:
+    image: python:3.12-slim
+    container_name: client
+    tty: true
+    volumes:
+      - ./python/p21:/app
+    networks:
+      - docker_network
