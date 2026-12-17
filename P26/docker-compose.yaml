@@ -7,7 +7,7 @@ services:
     container_name: worker1
     tty: true
     volumes:
-      - ./python/p21:/app
+      - ./python:/app
     networks:
       - docker_network
   worker2:
@@ -15,7 +15,7 @@ services:
     container_name: worker2
     tty: true
     volumes:
-      - ./python/p21:/app
+      - ./python:/app
     networks:
       - docker_network
   worker3:
@@ -23,7 +23,7 @@ services:
     container_name: worker3
     tty: true
     volumes:
-      - ./python/p21:/app
+      - ./python:/app
     networks:
       - docker_network
   proxy:
@@ -31,7 +31,7 @@ services:
     container_name: proxy
     tty: true
     volumes:
-      - ./python/p21:/app
+      - ./python:/app
     networks:
       - docker_network
   client:
@@ -39,6 +39,6 @@ services:
     container_name: client
     tty: true
     volumes:
-      - ./python/p21:/app
+      - ./python:/app
     networks:
       - docker_network
