@@ -1,0 +1,76 @@
+networks:
+  docker_network:
+    driver: bridge
+ 
+services:
+  manager:
+    image: docker:dind
+    container_name: manager
+    hostname: manager
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    ports:
+      - "8080:8080"
+    networks:
+      - docker_network
+ 
+  worker1:
+    image: docker:dind
+    container_name: worker1
+    hostname: worker1
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    depends_on:
+      - manager
+    networks:
+      - docker_network
+ 
+  worker2:
+    image: docker:dind
+    container_name: worker2
+    hostname: worker2
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    depends_on:
+      - manager
+    networks:
+      - docker_network
+ 
+  worker3:
+    image: docker:dind
+    container_name: worker3
+    hostname: worker3
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    depends_on:
+      - manager
+    networks:
+      - docker_network
+ 
+  worker4:
+    image: docker:dind
+    container_name: worker4
+    hostname: worker4
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    depends_on:
+      - manager
+    networks:
+      - docker_network
+ 
+  worker5:
+    image: docker:dind
+    container_name: worker5
+    hostname: worker5
+    privileged: true
+    environment:
+      - DOCKER_TLS_CERTDIR=
+    depends_on:
+      - manager
+    networks:
+      - docker_network
